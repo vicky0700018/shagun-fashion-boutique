@@ -17,6 +17,8 @@ import { Route as DressMaterialsRouteImport } from './routes/dress-materials'
 import { Route as EthnicWearRouteImport } from './routes/ethnic-wear'
 import { Route as NewArrivalsRouteImport } from './routes/new-arrivals'
 import { Route as WesternWearRouteImport } from './routes/western-wear'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +61,16 @@ const WesternWearRoute = WesternWearRouteImport.update({
   path: '/western-wear',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductProductIdRoute = ProductProductIdRouteImport.update({
   id: '/product/$productId',
   path: '/product/$productId',
@@ -74,6 +86,8 @@ export interface FileRoutesByFullPath {
   '/ethnic-wear': typeof EthnicWearRoute
   '/new-arrivals': typeof NewArrivalsRoute
   '/western-wear': typeof WesternWearRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
   '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +99,8 @@ export interface FileRoutesByTo {
   '/ethnic-wear': typeof EthnicWearRoute
   '/new-arrivals': typeof NewArrivalsRoute
   '/western-wear': typeof WesternWearRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
   '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRoutesById {
@@ -97,6 +113,8 @@ export interface FileRoutesById {
   '/ethnic-wear': typeof EthnicWearRoute
   '/new-arrivals': typeof NewArrivalsRoute
   '/western-wear': typeof WesternWearRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
   '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +128,8 @@ export interface FileRouteTypes {
     | '/ethnic-wear'
     | '/new-arrivals'
     | '/western-wear'
+    | '/admin/dashboard'
+    | '/admin/login'
     | '/product/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +141,8 @@ export interface FileRouteTypes {
     | '/ethnic-wear'
     | '/new-arrivals'
     | '/western-wear'
+    | '/admin/dashboard'
+    | '/admin/login'
     | '/product/$productId'
   id:
     | '__root__'
@@ -132,6 +154,8 @@ export interface FileRouteTypes {
     | '/ethnic-wear'
     | '/new-arrivals'
     | '/western-wear'
+    | '/admin/dashboard'
+    | '/admin/login'
     | '/product/$productId'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +168,8 @@ export interface RootRouteChildren {
   EthnicWearRoute: typeof EthnicWearRoute
   NewArrivalsRoute: typeof NewArrivalsRoute
   WesternWearRoute: typeof WesternWearRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
 }
 
@@ -205,6 +231,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WesternWearRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$productId': {
       id: '/product/$productId'
       path: '/product/$productId'
@@ -224,6 +264,8 @@ const rootRouteChildren: RootRouteChildren = {
   EthnicWearRoute: EthnicWearRoute,
   NewArrivalsRoute: NewArrivalsRoute,
   WesternWearRoute: WesternWearRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminLoginRoute: AdminLoginRoute,
   ProductProductIdRoute: ProductProductIdRoute,
 }
 export const routeTree = rootRouteImport
