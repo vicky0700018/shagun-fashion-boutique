@@ -105,7 +105,7 @@ export function AdminLayout({
             className="fixed inset-0 bg-primary-deep/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] bg-sidebar text-sidebar-foreground shadow-soft">
+          <aside className="relative z-10 h-full w-72 max-w-[85vw] bg-sidebar text-sidebar-foreground shadow-soft">
             <button
               type="button"
               aria-label="Close admin menu"

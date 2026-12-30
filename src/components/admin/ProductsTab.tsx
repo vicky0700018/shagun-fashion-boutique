@@ -302,8 +302,94 @@ export function ProductsTab({ data, update, openAddSignal }: ProductsTabProps) {
         </p>
       </div>
 
-      {/* Product Table */}
-      <div className="overflow-hidden rounded-md border border-border bg-card shadow-card">
+      {/* Mobile Product Cards */}
+      <div className="space-y-3 md:hidden">
+        {filtered.map((product) => {
+          const category = data.categories.find((c) => c.id === product.categoryId);
+          return (
+            <article
+              key={product.id}
+              className="rounded-md border border-border bg-card p-4 shadow-card"
+            >
+              <div className="flex gap-3.5">
+                <SmartImage
+                  src={product.image}
+                  alt={product.name}
+                  className="h-20 w-16 shrink-0 rounded-sm border border-border"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[0.65rem] uppercase tracking-[0.18em] text-gold">
+                    {category?.name ?? "Uncategorised"}
+                  </p>
+                  <p className="mt-0.5 truncate font-medium text-foreground">{product.name}</p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    {product.isNew && (
+                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-primary">
+                        New Arrival
+                      </span>
+                    )}
+                    {product.price && (
+                      <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[0.65rem] font-medium text-primary">
+                        {product.price}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1.5 truncate text-xs text-muted-foreground">
+                    Sizes: {product.sizes.join(", ")}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+                <select
+                  aria-label={`Change availability for ${product.name}`}
+                  value={product.status}
+                  onChange={(e) => quickStatusChange(product, e.target.value as ProductStatus)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium ${STATUS_META[product.status].badgeClass}`}
+                >
+                  <option value="available">Available</option>
+                  <option value="out-of-stock">Out of Stock</option>
+                  <option value="hidden">Hidden</option>
+                </select>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setViewing(product)}
+                    aria-label={`View ${product.name}`}
+                    className="rounded-sm border border-border p-2 text-foreground/80 hover:border-primary hover:text-primary"
+                  >
+                    <Icon name="eye" className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openEdit(product)}
+                    aria-label={`Edit ${product.name}`}
+                    className="rounded-sm border border-border p-2 text-foreground/80 hover:border-primary hover:text-primary"
+                  >
+                    <Icon name="pencil" className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDeleting(product)}
+                    aria-label={`Delete ${product.name}`}
+                    className="rounded-sm border border-border p-2 text-destructive hover:border-destructive hover:bg-destructive/10"
+                  >
+                    <Icon name="trash" className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        {filtered.length === 0 && (
+          <p className="rounded-md border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+            No products match your search or filters.
+          </p>
+        )}
+      </div>
+
+      {/* Desktop Product Table */}
+      <div className="hidden overflow-hidden rounded-md border border-border bg-card shadow-card md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-sm">
             <thead className="border-b border-border bg-secondary/60 text-xs uppercase tracking-[0.16em] text-primary">

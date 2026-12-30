@@ -63,7 +63,7 @@ function AboutPage() {
             title="Our Product Categories"
             text="A wide range of women's clothing and dress materials under one roof."
           />
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {categories.map((category) => (
               <CategoryLink
                 key={category.id}
@@ -119,7 +119,12 @@ function AboutPage() {
           <h2 className="mt-4 text-4xl md:text-5xl">Visit Our Store</h2>
           <p className="mt-4 max-w-xl text-primary-foreground/85">{content.address}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={mapsUrl(content.address)} target="_blank" rel="noreferrer" className="btn-gold">
+            <a
+              href={mapsUrl(content.address)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-gold"
+            >
               Get Directions
             </a>
             <Link to="/contact" className="btn-light">

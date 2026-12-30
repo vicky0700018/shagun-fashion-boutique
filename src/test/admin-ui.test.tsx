@@ -88,7 +88,7 @@ describe("Admin Dashboard modules", () => {
       expect(window.localStorage.getItem("shagun-store-v1")).toContain("Royal Velvet Kurti");
 
       // Delete the added product with confirmation dialog
-      fireEvent.click(screen.getByRole("button", { name: /delete royal velvet kurti/i }));
+      fireEvent.click(screen.getAllByRole("button", { name: /delete royal velvet kurti/i })[0]!);
       fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
 
       await waitFor(() => {

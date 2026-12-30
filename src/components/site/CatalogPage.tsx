@@ -68,8 +68,8 @@ export function CatalogPage(props: CatalogPageProps) {
         />
 
         <div className="mt-12 rounded-md border border-border bg-card p-5 shadow-card md:p-6">
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-            <label className="relative block">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+            <label className="relative block sm:col-span-2 lg:col-span-1">
               <span className="sr-only">Search products</span>
               <Icon
                 name="search"

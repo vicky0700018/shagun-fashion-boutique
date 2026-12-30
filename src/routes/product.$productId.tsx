@@ -17,7 +17,10 @@ export const Route = createFileRoute("/product/$productId")({
     return {
       meta: product
         ? pageMeta(`${product.name} – SHAGUN`, product.description)
-        : [...pageMeta("Product Details – SHAGUN", "Product details at SHAGUN, Ichalkaranji."), { name: "robots", content: "noindex" }],
+        : [
+            ...pageMeta("Product Details – SHAGUN", "Product details at SHAGUN, Ichalkaranji."),
+            { name: "robots", content: "noindex" },
+          ],
     };
   },
   component: ProductPage,
@@ -70,7 +73,10 @@ function ProductPage() {
   return (
     <SiteLayout>
       <section className="container-site py-10 md:py-16">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground"
+        >
           <Link to="/" className="hover:text-primary">
             Home
           </Link>
@@ -117,7 +123,9 @@ function ProductPage() {
           <div className="lg:py-4">
             <p className="eyebrow">{category?.name ?? "Fashion"}</p>
             <h1 className="mt-3 text-5xl leading-tight text-primary md:text-6xl">{product.name}</h1>
-            {product.price && <p className="mt-3 text-xl font-medium text-foreground">{product.price}</p>}
+            {product.price && (
+              <p className="mt-3 text-xl font-medium text-foreground">{product.price}</p>
+            )}
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-success/10 px-4 py-1.5 text-sm font-medium text-success">
               <span className="h-2 w-2 rounded-full bg-success" />
               Available in store
@@ -125,14 +133,16 @@ function ProductPage() {
             <p className="mt-6 leading-relaxed text-foreground/80">{product.description}</p>
 
             <dl className="mt-8 divide-y divide-border border-y border-border">
-              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-4">
-                <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Colours</dt>
+              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  Colours
+                </dt>
                 <dd>
                   <ColourDots colours={product.colours} limit={12} />
                   <p className="mt-2 text-sm text-foreground/80">{product.colours.join(", ")}</p>
                 </dd>
               </div>
-              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-4">
+              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
                 <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Sizes</dt>
                 <dd className="flex flex-wrap gap-2">
                   {product.sizes.map((size) => (
@@ -142,11 +152,16 @@ function ProductPage() {
                   ))}
                 </dd>
               </div>
-              <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-4">
-                <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Varieties</dt>
+              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  Varieties
+                </dt>
                 <dd className="flex flex-wrap gap-2">
                   {product.varieties.map((variety) => (
-                    <span key={variety} className="rounded-full bg-secondary px-3 py-1 text-sm text-primary">
+                    <span
+                      key={variety}
+                      className="rounded-full bg-secondary px-3 py-1 text-sm text-primary"
+                    >
                       {variety}
                     </span>
                   ))}
