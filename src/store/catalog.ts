@@ -29,6 +29,7 @@ export interface CatalogFilters {
   category?: string;
   colour?: string;
   size?: string;
+  variety?: string;
 }
 
 export function filterProducts(
@@ -41,6 +42,7 @@ export function filterProducts(
     if (filters.category && p.categoryId !== filters.category) return false;
     if (filters.colour && !p.colours.includes(filters.colour)) return false;
     if (filters.size && !p.sizes.includes(filters.size)) return false;
+    if (filters.variety && !p.varieties.includes(filters.variety)) return false;
     if (q) {
       const categoryName = categories.find((c) => c.id === p.categoryId)?.name ?? "";
       const haystack = [p.name, p.description, categoryName, ...p.varieties, ...p.colours]
@@ -52,7 +54,10 @@ export function filterProducts(
   });
 }
 
-export function uniqueValues(products: Product[], key: "colours" | "sizes"): string[] {
+export function uniqueValues(
+  products: Product[],
+  key: "colours" | "sizes" | "varieties",
+): string[] {
   const seen = new Set<string>();
   for (const p of products) for (const v of p[key]) seen.add(v);
   return [...seen];

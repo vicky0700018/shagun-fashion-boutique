@@ -3,9 +3,10 @@ export interface CatalogSearch {
   category?: string;
   colour?: string;
   size?: string;
+  variety?: string;
 }
 
-const KEYS = ["q", "category", "colour", "size"] as const;
+const KEYS = ["q", "category", "colour", "size", "variety"] as const;
 
 export function validateCatalogSearch(search: Record<string, unknown>): CatalogSearch {
   const out: CatalogSearch = {};

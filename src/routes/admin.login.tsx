@@ -17,7 +17,7 @@ export const Route = createFileRoute("/admin/login")({
 });
 
 function AdminLoginPage() {
-  const { login, loggedIn, hydrated } = useStore();
+  const { data, login, loggedIn, hydrated } = useStore();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -41,6 +41,9 @@ function AdminLoginPage() {
     void navigate({ to: "/admin/dashboard" });
   };
 
+  const demoUser = data.admin.username || DEFAULT_ADMIN.username;
+  const demoPass = data.admin.password || DEFAULT_ADMIN.password;
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-secondary px-4 py-12">
       <div className="w-full max-w-md rounded-md border border-border bg-card p-8 shadow-soft">
@@ -52,17 +55,17 @@ function AdminLoginPage() {
         <div className="mt-6 rounded-sm border border-gold/50 bg-secondary/60 p-4 text-sm">
           <p className="font-medium text-primary">Demo credentials</p>
           <p className="mt-1">
-            Username: <code>{DEFAULT_ADMIN.username}</code>
+            Username: <code>{demoUser}</code>
           </p>
           <p>
-            Password: <code>{DEFAULT_ADMIN.password}</code>
+            Password: <code>{demoPass}</code>
           </p>
           <button
             type="button"
             className="btn-outline mt-3 w-full py-2!"
             onClick={() => {
-              setUsername(DEFAULT_ADMIN.username);
-              setPassword(DEFAULT_ADMIN.password);
+              setUsername(demoUser);
+              setPassword(demoPass);
               setError("");
             }}
           >

@@ -31,8 +31,11 @@ export function CatalogPage(props: CatalogPageProps) {
   const categories = data.categories.filter((c) => categoryIds.has(c.id));
   const colours = uniqueValues(products, "colours").sort();
   const sizes = uniqueValues(products, "sizes");
+  const varieties = uniqueValues(products, "varieties").sort();
   const results = filterProducts(products, data.categories, search);
-  const hasFilters = Boolean(search.q || search.category || search.colour || search.size);
+  const hasFilters = Boolean(
+    search.q || search.category || search.colour || search.size || search.variety,
+  );
 
   return (
     <>
@@ -65,7 +68,7 @@ export function CatalogPage(props: CatalogPageProps) {
         />
 
         <div className="mt-12 rounded-md border border-border bg-card p-5 shadow-card md:p-6">
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
             <label className="relative block">
               <span className="sr-only">Search products</span>
               <Icon
@@ -110,10 +113,25 @@ export function CatalogPage(props: CatalogPageProps) {
                 ))}
               </select>
             </label>
+            <label>
+              <span className="sr-only">Filter by variety</span>
+              <select
+                value={search.variety ?? ""}
+                onChange={(e) => onSearch({ variety: e.target.value })}
+                className="field"
+              >
+                <option value="">All varieties</option>
+                {varieties.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
               type="button"
               disabled={!hasFilters}
-              onClick={() => onSearch({ q: "", category: "", colour: "", size: "" })}
+              onClick={() => onSearch({ q: "", category: "", colour: "", size: "", variety: "" })}
               className="btn-outline py-2.5! disabled:pointer-events-none disabled:opacity-40"
             >
               Clear

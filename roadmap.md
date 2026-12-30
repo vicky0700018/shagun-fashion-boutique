@@ -1,6 +1,6 @@
 # Roadmap
 
 - [x] Brand look and fashion photography
-- [x] Public pages (built, not yet checked in a browser): home, new arrivals, ethnic, western, dress materials, collections, about, contact, product details
-- [ ] Admin: login and overview done; still to build: products, stock, categories, collections, banners, content, settings
-- [ ] Check every page, the admin flows and the production build
+- [x] Public pages: home, new arrivals, ethnic, western, dress materials, collections, about, contact, product details (with search, category, colour, size and variety filters)
+- [x] Admin: login and complete management suite (overview, products, stock visibility, categories, collections, hero & promotional banners, website content, settings)
+- [x] Verified TypeScript, ESLint/Prettier, unit/UI tests and production build

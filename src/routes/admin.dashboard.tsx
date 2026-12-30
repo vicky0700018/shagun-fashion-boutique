@@ -1,7 +1,16 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
-import { newArrivals } from "@/store/catalog";
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import type { AdminTab } from "@/components/admin/adminTypes";
+import { BannersTab } from "@/components/admin/BannersTab";
+import { CategoriesTab } from "@/components/admin/CategoriesTab";
+import { CollectionsTab } from "@/components/admin/CollectionsTab";
+import { ContentTab } from "@/components/admin/ContentTab";
+import { OverviewTab } from "@/components/admin/OverviewTab";
+import { ProductsTab } from "@/components/admin/ProductsTab";
+import { SettingsTab } from "@/components/admin/SettingsTab";
+import { StockTab } from "@/components/admin/StockTab";
 import { pageMeta } from "@/store/meta";
 import { useStore } from "@/store/store";
 
@@ -16,8 +25,10 @@ export const Route = createFileRoute("/admin/dashboard")({
 });
 
 function AdminDashboardPage() {
-  const { data, hydrated, loggedIn, logout } = useStore();
+  const { data, hydrated, loggedIn, logout, update, resetDemo } = useStore();
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [openAddSignal, setOpenAddSignal] = useState(0);
 
   useEffect(() => {
     if (hydrated && !loggedIn) void navigate({ to: "/admin/login", replace: true });
@@ -27,53 +38,37 @@ function AdminDashboardPage() {
     return <p className="p-10 text-center text-muted-foreground">Loading…</p>;
   }
 
-  const count = (status: string) => data.products.filter((p) => p.status === status).length;
-  const stats = [
-    { label: "Total Products", value: data.products.length },
-    { label: "Available Products", value: count("available") },
-    { label: "Out of Stock Products", value: count("out-of-stock") },
-    { label: "Hidden Products", value: count("hidden") },
-    { label: "Total Categories", value: data.categories.length },
-    { label: "New Arrivals", value: newArrivals(data).length },
-  ];
+  const handleLogout = () => {
+    logout();
+    void navigate({ to: "/admin/login" });
+  };
+
+  const handleQuickAddProduct = () => {
+    setActiveTab("products");
+    setOpenAddSignal((n) => n + 1);
+  };
 
   return (
-    <div className="min-h-screen bg-secondary/50">
-      <header className="bg-sidebar text-sidebar-foreground">
-        <div className="container-site flex items-center justify-between py-4">
-          <p className="font-serif text-2xl tracking-[0.2em]">SHAGUN Admin</p>
-          <div className="flex items-center gap-4 text-sm">
-            <Link to="/" className="hover:text-sidebar-primary">
-              View website
-            </Link>
-            <button
-              type="button"
-              className="btn-gold px-4! py-2!"
-              onClick={() => {
-                logout();
-                void navigate({ to: "/admin/login" });
-              }}
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="container-site py-10">
-        <h1 className="text-4xl text-primary">Dashboard Overview</h1>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {stats.map((stat) => (
-            <div key={stat.label} className="rounded-md border border-border bg-card p-6 shadow-card">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
-              <p className="mt-2 font-serif text-5xl text-primary">{stat.value}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-10 rounded-md border border-dashed border-border bg-card p-6 text-muted-foreground">
-          Product, stock, category, collection, banner and content management screens are still to
-          be added here.
-        </p>
-      </main>
-    </div>
+    <AdminLayout
+      activeTab={activeTab}
+      onSelectTab={setActiveTab}
+      adminName={data.admin.name || data.admin.username}
+      onLogout={handleLogout}
+    >
+      {activeTab === "overview" && (
+        <OverviewTab data={data} onNavigate={setActiveTab} onAddProduct={handleQuickAddProduct} />
+      )}
+      {activeTab === "products" && (
+        <ProductsTab data={data} update={update} openAddSignal={openAddSignal} />
+      )}
+      {activeTab === "stock" && <StockTab data={data} update={update} />}
+      {activeTab === "categories" && <CategoriesTab data={data} update={update} />}
+      {activeTab === "collections" && <CollectionsTab data={data} update={update} />}
+      {activeTab === "banners" && <BannersTab data={data} update={update} />}
+      {activeTab === "content" && <ContentTab data={data} update={update} />}
+      {activeTab === "settings" && (
+        <SettingsTab data={data} update={update} resetDemo={resetDemo} onLogout={handleLogout} />
+      )}
+    </AdminLayout>
   );
 }
