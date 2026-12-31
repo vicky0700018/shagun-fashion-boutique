@@ -75,6 +75,23 @@ export interface AdminAccount {
   name: string;
 }
 
+export type EnquiryStatus = "new" | "contacted" | "confirmed" | "completed" | "cancelled";
+export type EnquiryChannel = "whatsapp" | "walk-in" | "call" | "website";
+
+export interface StoreEnquiry {
+  id: string;
+  customerName: string;
+  phone: string;
+  productId?: string;
+  productName: string;
+  preferredColour?: string;
+  preferredSize?: string;
+  channel: EnquiryChannel;
+  status: EnquiryStatus;
+  notes: string;
+  createdAt: number;
+}
+
 export interface Activity {
   id: string;
   text: string;
@@ -89,5 +106,6 @@ export interface StoreData {
   promos: PromoBanner[];
   content: SiteContent;
   admin: AdminAccount;
+  enquiries: StoreEnquiry[];
   activity: Activity[];
 }

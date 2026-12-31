@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/site/PageBanner";
 import { ProductGrid } from "@/components/site/ProductCard";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SmartImage } from "@/components/site/SmartImage";
-import { mapsUrl, newArrivals, publicProducts, telHref } from "@/store/catalog";
+import { mapsUrl, newArrivals, publicProducts, telHref, whatsappUrl } from "@/store/catalog";
 import { pageMeta } from "@/store/meta";
 import { useStore } from "@/store/store";
 
@@ -34,7 +34,7 @@ function HomePage() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-secondary">
+      <section className="relative isolate overflow-hidden bg-secondary md:flex md:min-h-[560px] md:items-center lg:min-h-[640px]">
         <div className="md:absolute md:inset-0 md:-z-10">
           <SmartImage
             src={hero.image}
@@ -44,18 +44,18 @@ function HomePage() {
             imgClassName="object-[80%_center] md:object-center"
           />
         </div>
-        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background via-background/85 via-45% to-transparent md:block" />
-        <div className="container-site py-12 md:py-32 lg:py-44">
+        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background via-background/88 via-48% to-transparent md:block" />
+        <div className="container-site py-12 md:py-28 lg:py-36">
           <div className="max-w-xl animate-fade-up">
             <p className="eyebrow">SHAGUN · Ichalkaranji</p>
-            <h1 className="mt-5 text-5xl leading-[1.04] text-primary sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 text-5xl leading-[1.04] text-primary sm:text-6xl lg:text-7xl">
               {hero.heading}
             </h1>
-            <span className="mt-7 block h-px w-20 bg-gold" aria-hidden="true" />
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-foreground/80">
+            <span className="mt-6 block h-px w-20 bg-gold" aria-hidden="true" />
+            <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/85 sm:text-lg">
               {hero.description}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/collections" className="btn-primary">
                 {hero.primaryCta}
                 <Icon name="arrow" className="h-4 w-4" />
@@ -65,6 +65,26 @@ function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Editorial Boutique Strip */}
+      <section className="border-y border-border bg-card">
+        <div className="container-site grid grid-cols-2 gap-4 py-5 text-center md:grid-cols-4 md:gap-6">
+          {[
+            { icon: "sparkle" as IconName, label: "Available In Store Now" },
+            { icon: "hanger" as IconName, label: "Ethnic, Western & Fabrics" },
+            { icon: "heart" as IconName, label: "Personalised Styling Help" },
+            { icon: "whatsapp" as IconName, label: "Direct Store Enquiry" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="flex items-center justify-center gap-2.5 text-xs uppercase tracking-[0.16em] text-primary"
+            >
+              <Icon name={item.icon} className="h-4 w-4 shrink-0 text-gold" />
+              <span>{item.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -167,10 +187,22 @@ function HomePage() {
                     className={index < 2 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[4/5]"}
                     imgClassName="transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-primary-deep/85 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-primary-deep/90 via-primary-deep/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-primary-foreground">
-                    <p className="text-[0.65rem] uppercase tracking-[0.28em] text-gold">Collection</p>
+                    <p className="text-[0.65rem] uppercase tracking-[0.28em] text-gold">
+                      Collection
+                    </p>
                     <h3 className="mt-1 text-3xl">{collection.title}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-primary-foreground/80">
+                      {collection.description}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-gold">
+                      Explore
+                      <Icon
+                        name="arrow"
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -184,7 +216,10 @@ function HomePage() {
         <SectionHeading eyebrow="The SHAGUN Promise" title="Why Choose SHAGUN" />
         <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {content.whyChoose.map((item, index) => (
-            <div key={item.id} className="bg-card p-8 transition-colors duration-300 hover:bg-secondary/60">
+            <div
+              key={item.id}
+              className="bg-card p-8 transition-colors duration-300 hover:bg-secondary/60"
+            >
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 text-primary">
                 <Icon name={WHY_ICONS[index % WHY_ICONS.length] ?? "sparkle"} />
               </span>
@@ -238,38 +273,53 @@ function HomePage() {
 
       {/* Store information */}
       <section className="container-site py-20 md:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <SmartImage
-            src="/images/banner-store.jpg"
-            alt="Inside a women's fashion boutique"
-            className="aspect-[4/3] rounded-md shadow-soft"
-          />
+        <div className="grid items-center gap-10 rounded-md border border-border bg-card p-6 shadow-soft sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div className="relative overflow-hidden rounded-md">
+            <SmartImage
+              src="/images/banner-store.jpg"
+              alt="Inside SHAGUN women's fashion boutique"
+              className="aspect-[4/3] rounded-md"
+            />
+          </div>
           <div>
-            <SectionHeading eyebrow="Visit Our Store" title="SHAGUN" align="left" />
-            <ul className="mt-8 space-y-5">
-              <li className="flex gap-4">
-                <Icon name="pin" className="mt-1 shrink-0 text-gold" />
-                <span className="leading-relaxed">{content.address}</span>
+            <SectionHeading
+              eyebrow="Visit Our Store"
+              title="SHAGUN"
+              text="Experience fabrics, colours and personalised fitting assistance at our Ichalkaranji store."
+              align="left"
+            />
+            <ul className="mt-7 space-y-4">
+              <li className="flex items-start gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <Icon name="pin" className="h-5 w-5 text-gold" />
+                </span>
+                <span className="pt-1.5 text-sm leading-relaxed text-foreground/90">
+                  {content.address}
+                </span>
               </li>
-              <li className="flex gap-4">
-                <Icon name="phone" className="mt-0.5 shrink-0 text-gold" />
-                <a href={telHref(content.phone)} className="hover:text-primary">
+              <li className="flex items-center gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <Icon name="phone" className="h-5 w-5 text-gold" />
+                </span>
+                <a href={telHref(content.phone)} className="text-sm font-medium hover:text-primary">
                   {content.phone}
                 </a>
               </li>
-              <li className="flex gap-4">
-                <Icon name="instagram" className="mt-0.5 shrink-0 text-gold" />
+              <li className="flex items-center gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <Icon name="instagram" className="h-5 w-5 text-gold" />
+                </span>
                 <a
                   href={content.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-primary"
+                  className="text-sm font-medium hover:text-primary"
                 >
                   @shagunnx on Instagram
                 </a>
               </li>
             </ul>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={mapsUrl(content.address)}
                 target="_blank"
@@ -277,6 +327,15 @@ function HomePage() {
                 className="btn-primary"
               >
                 Visit Our Store
+              </a>
+              <a
+                href={whatsappUrl(content.phone)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" />
+                WhatsApp
               </a>
               <Link to="/contact" className="btn-outline">
                 Contact Us

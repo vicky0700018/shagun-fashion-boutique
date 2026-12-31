@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AdminTab } from "@/components/admin/adminTypes";
 import { BannersTab } from "@/components/admin/BannersTab";
+import { OrdersTab } from "@/components/admin/OrdersTab";
 import { OverviewTab } from "@/components/admin/OverviewTab";
 import { ProductsTab } from "@/components/admin/ProductsTab";
 import { StockTab } from "@/components/admin/StockTab";
@@ -26,6 +27,9 @@ function AdminHarness() {
     <div>
       <button type="button" onClick={() => login("admin", "Shagun@12")}>
         Do Login
+      </button>
+      <button type="button" onClick={() => setTab("orders")}>
+        Tab Orders
       </button>
       <button type="button" onClick={() => setTab("products")}>
         Tab Products
@@ -50,6 +54,7 @@ function AdminHarness() {
           }}
         />
       )}
+      {tab === "orders" && <OrdersTab data={data} update={update} />}
       {tab === "products" && <ProductsTab data={data} update={update} openAddSignal={addSignal} />}
       {tab === "stock" && <StockTab data={data} update={update} />}
       {tab === "banners" && <BannersTab data={data} update={update} />}
@@ -113,6 +118,18 @@ describe("Admin Dashboard modules", () => {
       await waitFor(() => {
         expect(screen.getByTestId("hero-heading")).toHaveTextContent("Festive Elegance at SHAGUN");
       });
+
+      // Switch to Orders & Enquiries tab and add a record
+      fireEvent.click(screen.getByText("Tab Orders"));
+      fireEvent.click(screen.getByRole("button", { name: /Add Order \/ Enquiry/i }));
+      fireEvent.change(screen.getByLabelText(/Customer Name/i), {
+        target: { value: "Rutuja Mane" },
+      });
+      fireEvent.change(screen.getByLabelText(/Phone Number/i), {
+        target: { value: "+91 98232 99887" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: /Save Record/i }));
+      expect(window.localStorage.getItem("shagun-store-v1")).toContain("Rutuja Mane");
     },
   );
 });

@@ -29,7 +29,8 @@ export type IconName =
   | "heart"
   | "hanger"
   | "clock"
-  | "external";
+  | "external"
+  | "clipboard";
 
 const PATHS: Record<IconName, ReactNode> = {
   instagram: (
@@ -84,7 +85,9 @@ const PATHS: Record<IconName, ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   check: <path d="M5 12.500l4.5 4.500L19 7.5" />,
-  sparkle: <path d="M12 3l1.8 5.200L19 10l-5.2 1.800L12 17l-1.8-5.200L5 10l5.2-1.800L12 3zM19 16l.7 2.300L22 19l-2.3.700L19 22l-.700-2.300L16 19l2.3-.700L19 16z" />,
+  sparkle: (
+    <path d="M12 3l1.8 5.200L19 10l-5.2 1.800L12 17l-1.8-5.200L5 10l5.2-1.800L12 3zM19 16l.7 2.300L22 19l-2.3.700L19 22l-.700-2.300L16 19l2.3-.700L19 16z" />
+  ),
   logout: <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />,
   dashboard: (
     <>
@@ -94,7 +97,9 @@ const PATHS: Record<IconName, ReactNode> = {
       <rect x="3.5" y="14.5" width="7" height="6" rx="1" />
     </>
   ),
-  box: <path d="M3.5 7.500L12 3l8.5 4.500v9L12 21l-8.5-4.500v-9zM3.5 7.500L12 12l8.5-4.500M12 12v9" />,
+  box: (
+    <path d="M3.5 7.500L12 3l8.5 4.500v9L12 21l-8.5-4.500v-9zM3.5 7.500L12 12l8.5-4.500M12 12v9" />
+  ),
   tag: (
     <>
       <path d="M3.5 12.500v-9h9l8 8-9 9-8-8z" />
@@ -123,7 +128,9 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6" />
     </>
   ),
-  heart: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" />,
+  heart: (
+    <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" />
+  ),
   hanger: <path d="M12 8.500a2.2 2.2 0 1 0-2.2-2.200M12 8.500v2l9 6.500v2H3v-2l9-6.5" />,
   clock: (
     <>
@@ -132,18 +139,27 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
+  clipboard: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4" />
+    </>
+  ),
 };
 
-export function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
+export function Icon({ name, className = "" }: { name: IconName; className?: string }) {
+  const hasSize = /\b(?:h|w|size)-/.test(className);
   return (
     <svg
       viewBox="0 0 24 24"
+      width="20"
+      height="20"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
+      className={`${hasSize ? "" : "h-5 w-5 "}shrink-0 ${className}`.trim()}
       aria-hidden="true"
     >
       {PATHS[name]}

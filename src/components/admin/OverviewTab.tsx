@@ -145,6 +145,14 @@ export function OverviewTab({ data, onNavigate, onAddProduct }: OverviewTabProps
           <div className="mt-5 grid gap-2.5">
             <button
               type="button"
+              onClick={() => onNavigate("orders")}
+              className="flex items-center justify-between rounded-sm border border-border px-4 py-3 text-left text-sm transition-colors hover:border-primary hover:bg-secondary/50"
+            >
+              <span>Orders &amp; Enquiries ({data.enquiries.length})</span>
+              <Icon name="clipboard" className="h-4 w-4 text-gold" />
+            </button>
+            <button
+              type="button"
               onClick={onAddProduct}
               className="flex items-center justify-between rounded-sm border border-border px-4 py-3 text-left text-sm transition-colors hover:border-primary hover:bg-secondary/50"
             >

@@ -15,10 +15,13 @@ import type {
   Category,
   CategoryGroup,
   Collection,
+  EnquiryChannel,
+  EnquiryStatus,
   Product,
   ProductStatus,
   PromoBanner,
   StoreData,
+  StoreEnquiry,
   WhyItem,
 } from "./types";
 
@@ -126,6 +129,41 @@ function parseActivity(v: Rec): Activity | null {
   return { id, text: str(v["text"]), at: typeof v["at"] === "number" ? v["at"] : 0 };
 }
 
+function parseEnquiry(v: Rec): StoreEnquiry | null {
+  const id = str(v["id"]);
+  const customerName = str(v["customerName"]);
+  if (!id || !customerName) return null;
+  const rawStatus = v["status"];
+  const status: EnquiryStatus =
+    rawStatus === "contacted" ||
+    rawStatus === "confirmed" ||
+    rawStatus === "completed" ||
+    rawStatus === "cancelled"
+      ? rawStatus
+      : "new";
+  const rawChannel = v["channel"];
+  const channel: EnquiryChannel =
+    rawChannel === "whatsapp" || rawChannel === "walk-in" || rawChannel === "call"
+      ? rawChannel
+      : "website";
+  const productId = str(v["productId"]).trim();
+  const preferredColour = str(v["preferredColour"]).trim();
+  const preferredSize = str(v["preferredSize"]).trim();
+  return {
+    id,
+    customerName,
+    phone: str(v["phone"]),
+    productName: str(v["productName"]),
+    channel,
+    status,
+    notes: str(v["notes"]),
+    createdAt: typeof v["createdAt"] === "number" ? v["createdAt"] : 0,
+    ...(productId ? { productId } : {}),
+    ...(preferredColour ? { preferredColour } : {}),
+    ...(preferredSize ? { preferredSize } : {}),
+  };
+}
+
 /** Rebuilds store data from anything found in browser storage, falling back to the demo data. */
 export function parseStoreData(raw: string | null): StoreData {
   const seed = createSeed();
@@ -166,6 +204,7 @@ export function parseStoreData(raw: string | null): StoreData {
       password: str(admin["password"], DEFAULT_ADMIN.password) || DEFAULT_ADMIN.password,
       name: str(admin["name"], DEFAULT_ADMIN.name),
     },
+    enquiries: list(parsed["enquiries"], parseEnquiry, seed.enquiries),
     activity: list(parsed["activity"], parseActivity, seed.activity),
   };
 }

@@ -1,4 +1,11 @@
-import type { Category, Collection, Product, ProductStatus, StoreData } from "./types";
+import type {
+  Category,
+  Collection,
+  Product,
+  ProductStatus,
+  StoreData,
+  StoreEnquiry,
+} from "./types";
 
 const img = (name: string) => `/images/${name}.jpg`;
 const DAY = 86_400_000;
@@ -382,7 +389,8 @@ const collections: Collection[] = [
   {
     id: "party-wear-collection",
     title: "Party Wear Collection",
-    description: "Statement dresses and evening outfits that are ready when the invitation arrives.",
+    description:
+      "Statement dresses and evening outfits that are ready when the invitation arrives.",
     image: img("collection-party-wear"),
     productIds: ["p6", "p18", "p19", "p4"],
     active: true,
@@ -404,6 +412,61 @@ const collections: Collection[] = [
     image: img("collection-exclusive"),
     productIds: ["p8", "p14", "p5", "p17"],
     active: true,
+  },
+];
+
+const enquiries: StoreEnquiry[] = [
+  {
+    id: "e1",
+    customerName: "Snehal Patil",
+    phone: "+91 98230 11223",
+    productId: "p2",
+    productName: "Embroidered Anarkali Suit",
+    preferredColour: "Emerald Green",
+    preferredSize: "L",
+    channel: "whatsapp",
+    status: "new",
+    notes: "Asked for availability for upcoming family wedding.",
+    createdAt: BASE + 21 * DAY,
+  },
+  {
+    id: "e2",
+    customerName: "Priya Kulkarni",
+    phone: "+91 97654 44556",
+    productId: "p1",
+    productName: "Designer Printed Kurti",
+    preferredColour: "Rose Pink",
+    preferredSize: "M",
+    channel: "website",
+    status: "contacted",
+    notes: "Shared available shades on WhatsApp; visiting store tomorrow evening.",
+    createdAt: BASE + 20 * DAY,
+  },
+  {
+    id: "e3",
+    customerName: "Aarti Deshmukh",
+    phone: "+91 99220 77889",
+    productId: "p8",
+    productName: "Bridal Lehenga Ensemble",
+    preferredColour: "Blush Pink",
+    preferredSize: "M",
+    channel: "walk-in",
+    status: "confirmed",
+    notes: "Reserved for trial and blouse measurement at Narayan Peth store.",
+    createdAt: BASE + 19 * DAY,
+  },
+  {
+    id: "e4",
+    customerName: "Meera Joshi",
+    phone: "+91 98501 33445",
+    productId: "p9",
+    productName: "Cotton Dress Material",
+    preferredColour: "Sky Blue",
+    preferredSize: "Unstitched",
+    channel: "call",
+    status: "completed",
+    notes: "Picked up 2 sets from store.",
+    createdAt: BASE + 17 * DAY,
   },
 ];
 
@@ -475,6 +538,7 @@ export function createSeed(): StoreData {
       ],
     },
     admin: { ...DEFAULT_ADMIN },
+    enquiries: enquiries.map((e) => ({ ...e })),
     activity: [{ id: "a0", text: "Demo store data loaded", at: BASE + 21 * DAY }],
   };
 }

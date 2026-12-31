@@ -1,7 +1,8 @@
-import type { ProductStatus } from "@/store/types";
+import type { EnquiryChannel, EnquiryStatus, ProductStatus } from "@/store/types";
 
 export type AdminTab =
   | "overview"
+  | "orders"
   | "products"
   | "stock"
   | "categories"
@@ -9,6 +10,36 @@ export type AdminTab =
   | "banners"
   | "content"
   | "settings";
+
+export const ENQUIRY_STATUS_META: Record<EnquiryStatus, { label: string; badgeClass: string }> = {
+  new: {
+    label: "New",
+    badgeClass: "bg-primary/10 text-primary border-primary/30",
+  },
+  contacted: {
+    label: "Contacted",
+    badgeClass: "bg-gold/15 text-primary border-gold/40",
+  },
+  confirmed: {
+    label: "Confirmed",
+    badgeClass: "bg-secondary text-primary border-accent/60",
+  },
+  completed: {
+    label: "Completed",
+    badgeClass: "bg-success/12 text-success border-success/30",
+  },
+  cancelled: {
+    label: "Cancelled",
+    badgeClass: "bg-muted text-muted-foreground border-border",
+  },
+};
+
+export const ENQUIRY_CHANNEL_LABEL: Record<EnquiryChannel, string> = {
+  whatsapp: "WhatsApp",
+  "walk-in": "Walk-in",
+  call: "Phone Call",
+  website: "Website",
+};
 
 export const STATUS_META: Record<
   ProductStatus,

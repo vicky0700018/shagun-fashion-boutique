@@ -66,7 +66,10 @@ export function ColourDots({ colours, limit = 5 }: { colours: string[]; limit?: 
             style={{ backgroundColor: hex }}
           />
         ) : (
-          <span key={colour} className="rounded-full border border-border px-2 py-0.5 text-[0.65rem]">
+          <span
+            key={colour}
+            className="rounded-full border border-border px-2 py-0.5 text-[0.65rem]"
+          >
             {colour}
           </span>
         );
@@ -115,30 +118,34 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
           <div className="flex items-center gap-2">
             <span className="w-12 shrink-0 uppercase tracking-wider">Sizes</span>
-            <span className="text-foreground/80">{product.sizes.join(" · ") || "Ask in store"}</span>
+            <span className="text-foreground/80">
+              {product.sizes.join(" · ") || "Ask in store"}
+            </span>
           </div>
         </div>
-        <p className="mt-4 flex items-center gap-2 text-xs font-medium text-success">
-          <span className="h-2 w-2 rounded-full bg-success" />
-          Available in store
-        </p>
-        <div className="mt-5 grid grid-cols-2 gap-2 pt-1">
-          <Link
-            to="/product/$productId"
-            params={{ productId: product.id }}
-            className="btn-outline px-2! py-2.5! text-[0.65rem]! tracking-[0.12em]!"
-          >
-            View Details
-          </Link>
-          <a
-            href={whatsappUrl(data.content.phone, product.name)}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary px-2! py-2.5! text-[0.65rem]! tracking-[0.12em]!"
-          >
-            <Icon name="whatsapp" className="h-3.5 w-3.5" />
-            Enquire
-          </a>
+        <div className="mt-auto pt-4">
+          <p className="flex items-center gap-2 text-xs font-medium text-success">
+            <span className="h-2 w-2 rounded-full bg-success" />
+            Available in store
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Link
+              to="/product/$productId"
+              params={{ productId: product.id }}
+              className="btn-outline px-2! py-2.5! text-[0.65rem]! tracking-[0.12em]!"
+            >
+              View Details
+            </Link>
+            <a
+              href={whatsappUrl(data.content.phone, product.name)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary px-2! py-2.5! text-[0.65rem]! tracking-[0.12em]!"
+            >
+              <Icon name="whatsapp" className="h-3.5 w-3.5" />
+              Enquire
+            </a>
+          </div>
         </div>
       </div>
     </article>

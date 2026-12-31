@@ -7,6 +7,7 @@ import { BannersTab } from "@/components/admin/BannersTab";
 import { CategoriesTab } from "@/components/admin/CategoriesTab";
 import { CollectionsTab } from "@/components/admin/CollectionsTab";
 import { ContentTab } from "@/components/admin/ContentTab";
+import { OrdersTab } from "@/components/admin/OrdersTab";
 import { OverviewTab } from "@/components/admin/OverviewTab";
 import { ProductsTab } from "@/components/admin/ProductsTab";
 import { SettingsTab } from "@/components/admin/SettingsTab";
@@ -48,16 +49,20 @@ function AdminDashboardPage() {
     setOpenAddSignal((n) => n + 1);
   };
 
+  const newOrderCount = data.enquiries.filter((e) => e.status === "new").length;
+
   return (
     <AdminLayout
       activeTab={activeTab}
       onSelectTab={setActiveTab}
+      newOrderCount={newOrderCount}
       adminName={data.admin.name || data.admin.username}
       onLogout={handleLogout}
     >
       {activeTab === "overview" && (
         <OverviewTab data={data} onNavigate={setActiveTab} onAddProduct={handleQuickAddProduct} />
       )}
+      {activeTab === "orders" && <OrdersTab data={data} update={update} />}
       {activeTab === "products" && (
         <ProductsTab data={data} update={update} openAddSignal={openAddSignal} />
       )}
